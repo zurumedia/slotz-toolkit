@@ -1,7 +1,7 @@
 /* Adds a "Toolkit" link to the footer of the page. */
 (function () {
   /* EDIT THIS: the link of your toolkit site */
-  var href = 'https://zurumedia.github.io/YOUR-REPO-NAME/';
+  var href = 'https://zurumedia.github.io/slotz-toolkit/';
   function add() {
     if (document.getElementById('slotz-toolkit-link')) return;
     var a = document.createElement('a');
