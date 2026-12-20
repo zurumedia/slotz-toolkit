@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slotz Countdown Card</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#16122b;--card:#211c40;--line:#4a3b8f;--txt:#f4f2ff;--mut:#a89fd0;--pur:#6c3cf0;--lime:#c8f53c;--coral:#ff5c6c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:480px;margin:0 auto;padding:24px 18px 40px}
+.logo{font-size:36px;font-weight:800;color:#8b63ff;line-height:1}.logo i{color:var(--coral);font-style:normal}
+h1{font-size:26px;margin:14px 0 4px}h1 span{color:var(--lime)}
+p{color:var(--mut);margin:0 0 18px;line-height:1.4}
+.form{display:grid;gap:10px;margin-bottom:18px}
+label{font-size:13px;font-weight:700;color:var(--mut);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;font-size:17px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit}
+textarea{resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.themes{display:flex;gap:10px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw.on{border-color:#fff}
+.card{border-radius:26px;padding:26px 20px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.45);color:#fff;transition:background .2s}
+.brand{font-weight:800;font-size:20px;text-align:left}.brand i{color:var(--coral);font-style:normal}
+.kicker{font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-top:18px;opacity:.85}
+.ev{font-size:32px;font-weight:800;line-height:1.1;margin:8px 0 18px;overflow-wrap:anywhere}
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.box{background:rgba(0,0,0,.28);border-radius:16px;padding:14px 2px}
+.box b{display:block;font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.box small{font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.8}
+.msg{font-size:26px;font-weight:800;padding:26px 0}
+.info{margin-top:18px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.cta{display:inline-block;margin-top:16px;background:#fff;color:#16122b;font-weight:800;border-radius:30px;padding:12px 24px;font-size:16px}
+.foot{margin-top:14px;font-size:12px;opacity:.85}
+.note{text-align:center;font-size:13px;color:var(--mut);margin-top:16px;line-height:1.5}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#16122b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Slotz Toolkit">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<main>
+<a href="toolkit.html" style="display:inline-block;margin-bottom:14px;color:#a89fd0;font-size:14px;text-decoration:none">&larr; Slotz Toolkit</a>
+<div class="logo">Slotz<i>.</i></div>
+<h1>Build hype with a <span>countdown</span></h1>
+<p>Fill in your event and screenshot the live card to post on WhatsApp and Instagram.</p>
+
+<div class="form">
+<div><label for="name">Event name</label><input id="name" value="Freshers Night 2027" maxlength="60"></div>
+<div class="two">
+<div><label for="date">Date</label><input id="date" type="date" value="2027-03-20"></div>
+<div><label for="time">Time</label><input id="time" type="time" value="18:00"></div>
+</div>
+<div><label for="venue">Venue</label><textarea id="venue" rows="2">Main Hall, Campus</textarea><div id="vcount" style="font-size:12px;color:var(--mut);margin-top:4px;text-align:right">0 / 300 words</div></div>
+<div class="two">
+<div><label for="price">Ticket price (₦)</label><input id="price" type="number" inputmode="numeric" min="0" step="100" value="2000"></div>
+<div><label>Card color</label><div class="themes" id="themes"></div></div>
+</div>
+</div>
+
+<div class="card" id="card">
+<div class="brand">Slotz<i>.</i></div>
+<div class="kicker">Countdown to</div>
+<div class="ev" id="cName"></div>
+<div id="cTime"></div>
+<div class="info" id="cInfo"></div>
+<div class="cta">Get your ticket on Slotz</div>
+<div class="foot">@getslotz.ng · WhatsApp 08102407071</div>
+</div>
+<div class="note">The countdown updates every second. Screenshot it any time.<br>zurumedia.github.io/Slotz.ng</div>
+</main>
+<script>
+function limitWords(el,max){var w=el.value.split(/\s+/).filter(Boolean);if(w.length>max){var keep=0,cnt=0,re=/\S+/g,m;while((m=re.exec(el.value))){cnt++;if(cnt===max){keep=m.index+m[0].length;break}}el.value=el.value.slice(0,keep);w=el.value.split(/\s+/).filter(Boolean)}var c=document.getElementById('vcount');if(c)c.textContent=w.length+' / '+max+' words'}
+var $=function(i){return document.getElementById(i)};
+var themes=[['#6c3cf0','#3b1fa8'],['#0f7a4d','#0b3d2e'],['#e0364a','#8f1330'],['#1d4ed8','#0b1f6b']],th=0;
+function money(v){v=parseFloat(v)||0;return v>0?'\u20a6'+Math.round(v).toLocaleString('en-NG'):'FREE'}
+function pad(n){return n<10?'0'+n:''+n}
+function info(){
+  limitWords($('venue'),300);
+  $('cName').textContent=$('name').value||'Your event';
+  var d=$('date').value,t=$('time').value||'00:00',lines=[];
+  if(d)lines.push('\ud83d\udcc5 '+new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(t?' \u00b7 '+fmt(t):''));
+  var v=$('venue').value.replace(/\s+/g,' ').trim();if(v)lines.push('\ud83d\udccd '+v);
+  lines.push('\ud83c\udf9f\ufe0f '+(money($('price').value)==='FREE'?'Free entry':'Ticket: '+money($('price').value)));
+  $('cInfo').innerHTML='';lines.forEach(function(l,i){var e=document.createElement('div');e.textContent=l;$('cInfo').appendChild(e)});
+  tick();
+}
+function fmt(t){var a=t.split(':'),H=+a[0];return ((H+11)%12+1)+':'+a[1]+(H<12?' AM':' PM')}
+function tick(){
+  var d=$('date').value,t=$('time').value||'00:00',box=$('cTime');
+  if(!d){box.innerHTML='<div class="msg">Pick a date</div>';return}
+  var diff=new Date(d+'T'+t+':00')-new Date();
+  if(diff<=0){box.innerHTML='<div class="msg">'+(diff>-86400000?'It is happening now! \ud83c\udf89':'This event has ended')+'</div>';return}
+  var s=Math.floor(diff/1000),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sc=s%60;
+  box.innerHTML='<div class="boxes">'+[[dd,'Days'],[h,'Hours'],[m,'Mins'],[sc,'Secs']].map(function(x){return '<div class="box"><b>'+pad(x[0])+'</b><small>'+x[1]+'</small></div>'}).join('')+'</div>';
+}
+function paint(){$('card').style.background='linear-gradient(160deg,'+themes[th][0]+','+themes[th][1]+')';
+  $('themes').innerHTML='';themes.forEach(function(c,i){var b=document.createElement('button');b.className='sw'+(i===th?' on':'');b.style.background=c[0];b.setAttribute('aria-label','Color '+(i+1));b.onclick=function(){th=i;paint()};$('themes').appendChild(b)})}
+['name','date','time','venue','price'].forEach(function(i){$(i).addEventListener('input',info)});
+paint();info();setInterval(tick,1000);
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}</script>
+</body>
+</html>
